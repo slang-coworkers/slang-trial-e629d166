@@ -9486,6 +9486,10 @@ bool IRInst::mightHaveSideEffects(
     case kIROp_CastPtrToInt:
     case kIROp_CastIntToPtr:
     case kIROp_PtrCast:
+    // A `(void)value` cast only evaluates its operand and discards the result,
+    // so the cast itself is side-effect-free; whether the operand stays alive
+    // is decided by the operand's own side effects.
+    case kIROp_CastToVoid:
     case kIROp_CastEnumToInt:
     case kIROp_CastIntToEnum:
     case kIROp_EnumCast:
